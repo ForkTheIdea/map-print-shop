@@ -1,0 +1,28 @@
+{
+  "name": "City Paper",
+  "supportEmail": "",
+  "featured": ["panama-city", "new-york", "paris"],
+  "products": [
+    {
+      "id": "small",
+      "name": "Fine art · 8 × 10 in",
+      "width": 8, "height": 10, "price": 3200, "shipping": 800, "glow": false,
+      "sku": "GLOBAL-FAP-8X10",
+      "attributes": {"paperType": "EMA", "substrateWeight": "200gsm"}
+    },
+    {
+      "id": "large",
+      "name": "Fine art · 12 × 16 in",
+      "width": 12, "height": 16, "price": 4500, "shipping": 1000, "glow": false,
+      "sku": "GLOBAL-FAP-12X16",
+      "attributes": {"paperType": "EMA", "substrateWeight": "200gsm"}
+    },
+    {
+      "id": "glow",
+      "name": "Glow · 12 × 16 in",
+      "width": 12, "height": 16, "price": 5900, "shipping": 1000, "glow": true,
+      "sku": "ART-GITD-12X16",
+      "attributes": {"substrateWeight": "350gsm"}
+    }
+  ]
+}

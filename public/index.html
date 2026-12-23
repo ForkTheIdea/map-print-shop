@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map print studio</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><span class="fold" aria-hidden="true"></span><span id="name">Map print studio</span></a>
+    <span id="mode" hidden></span>
+  </header>
+  <main>
+    <p id="loading" role="status">Opening the studio…</p>
+    <section id="editor" hidden>
+      <figure>
+        <div id="wall">
+          <div id="paper"><img id="preview" alt="" hidden></div>
+          <span id="progress" role="status"></span>
+          <button id="enlarge" type="button" aria-haspopup="dialog" hidden>View larger <span aria-hidden="true">↗</span></button>
+        </div>
+        <figcaption><span id="place"></span><span id="dimensions"></span></figcaption>
+      </figure>
+      <form id="design">
+        <h1>Design your print</h1>
+        <label for="city">City</label>
+        <select id="city" name="city" required></select>
+        <fieldset>
+          <legend>Print size and finish</legend>
+          <div id="products"></div>
+        </fieldset>
+        <fieldset id="colors">
+          <legend>Color palette</legend>
+          <div id="themes"></div>
+        </fieldset>
+        <p id="glow" hidden>Glow prints use black and white only.</p>
+        <div class="label-row">
+          <label for="caption">Caption <span class="secondary">(optional)</span></label>
+          <span class="secondary" id="count">0 / 36</span>
+        </div>
+        <input id="caption" type="text" name="caption" maxlength="36" placeholder="Where we met" aria-describedby="count caption-error">
+        <p class="error" id="caption-error" hidden></p>
+        <div class="cost"><span>Shipping</span><span id="shipping"></span></div>
+        <p class="error" id="problem" role="alert" hidden></p>
+        <button id="retry" type="button" hidden>Try preview again</button>
+        <button id="review" type="button" aria-haspopup="dialog" disabled>Review print</button>
+        <button class="primary" id="checkout" disabled><span id="action"></span><span id="total"></span></button>
+        <p id="explanation" class="secondary"></p>
+      </form>
+    </section>
+    <section id="receipt" hidden>
+      <p class="kicker" id="reference"></p>
+      <div role="status">
+        <h1 id="result"></h1>
+        <p id="detail"></p>
+      </div>
+      <p id="summary"></p>
+      <section id="examples" hidden>
+        <h2>Look inside the order</h2>
+        <p>Save the artwork and see the data a printer would receive. This example uses a fictional address and a placeholder image link.</p>
+        <a id="file" download="map-print.png">Download print PNG</a>
+        <a id="request" download="sample-request.json">Download sample JSON</a>
+      </section>
+      <button id="refresh" type="button" hidden>Check status again</button>
+      <a class="primary" href="/">Return to studio</a>
+    </section>
+  </main>
+  <footer>
+    <span>Maps by <a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
+    <a id="support" hidden></a>
+  </footer>
+  <dialog id="detail-view" aria-label="Enlarged print preview">
+    <form method="dialog"><button autofocus>Close <span aria-hidden="true">×</span></button></form>
+    <img id="large" alt="">
+  </dialog>
+</body>
+</html>
